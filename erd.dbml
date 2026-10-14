@@ -1,0 +1,98 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+
+Table users {
+  id integer [primary key]
+  profile_picture varchar
+  username varchar
+  role bool
+  email varchar
+  email_verified_at timestamp
+  password varchar
+  ip_addresss varchar
+  is_banned bool
+}
+
+Table quizzes {
+  id integer [primary key]
+  title text
+  difficulty varchar
+  category_id int
+  creator_id int
+}
+
+Table questions { 
+  id integer [primary key]
+  quiz_id int
+  question varchar
+  timestamps timestamp 
+}
+
+Table answers {
+  id integer [primary key]
+  question_id int
+  option varchar
+  is_correct bool
+}
+ 
+Table categories {
+  id integer [primary key]
+  title text
+  thumbnail varchar
+}
+
+Table bans {
+  id integer [primary key]
+  user_id int
+  banned_by int
+  reason text
+  expires_at timestamp
+  created_at timestamp
+}
+
+Records users(id, profile_picture, username, role, email, email_verified_at, password,ip_addresss, is_banned) {
+   0,'af6785c3-d711-47c8-91ff-82d235807ba2.webp','RuRo', '1', 'ruben@rubenrosalia.com', 'NULL','$2y$12$e0MdxsnA.28X84G618DdUOPK1m2e3pR8X3WwE8vG9zK5qY7m5vS6.','70.66.132.213',0
+   1,'2a6785c3-d711-47c8-333242a-82d235807ba2.webp','Steve', 0, 'steve10293894@gmail.com', '2026-11-11 22:44:00','$2y$12$e0MdxsnA.28X84G618DdUOPK1m2e3pR8X3WwE8vG9zK5qY7m5vS6.','41.37.64.34',1
+}
+
+Records categories(id, title, thumbnail) {
+    0, 'Programming','af6785c1414awa1-47c8-91ff-82d235807ba2.webp'
+    1, 'Geography','adaawa32241414awa1-47c8-91ff-82d235807ba2.webp'
+
+}
+
+Records quizzes(id,title,difficulty, category_id, creator_id) {
+   0, 'Netherlands Geography','Easy',1,0
+   1, 'Asia Geography','Hard',1,0
+}
+
+Records questions(id, quiz_id, question,timestamps) {
+  0,0,"Capital of South-Holland", "2026-12-05 08:02:59"
+}
+
+Records answers(id,question_id,option,is_correct) {
+  0,0,"Rotterdam",0
+  1,0,"Amsterdam",0
+  2,0,"The Hague",1
+}
+
+Records bans(id, user_id, banned_by, reason, expires_at, created_at) {
+0,1,0,"Bot account", NULL, "2026-11-11 23:00:00"
+}
+ 
+Ref: "quizzes"."creator_id" ?>? "users"."id"
+
+Ref: "bans"."user_id" ?>? "users"."id"
+
+
+
+Ref: "questions"."quiz_id" ?>? "quizzes"."id"
+
+Ref: "bans"."banned_by" ?>? "users"."id"
+
+
+
+Ref: "questions"."question" ?<? "answers"."question_id"
+
+Ref: "categories"."id" ?<? "quizzes"."category_id"
