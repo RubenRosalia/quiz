@@ -13,9 +13,16 @@ return new class extends Migration
     {
         Schema::create('quizzes', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->string('difficulty');
+            $table->integer('category_id');
+            $table->integer('creator_id');
             $table->timestamps();
         });
     }
+
+
+    
 
     /**
      * Reverse the migrations.

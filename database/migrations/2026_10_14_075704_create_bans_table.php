@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('bans', function (Blueprint $table) {
             $table->id();
+            $table->integer('user_id');
+            $table->integer('banned_by');
+            $table->text('reason');
             $table->timestamps();
         });
     }
