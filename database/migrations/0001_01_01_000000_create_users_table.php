@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('profile_picture');
-            $table->boolean('role');
+            $table->string('profile_picture')->default('images/profile_picture/default.webp');
+            $table->boolean('role')->default(false);
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('ip_address');
-            $table->boolean('ip_banned');
+            $table->boolean('ip_banned')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
