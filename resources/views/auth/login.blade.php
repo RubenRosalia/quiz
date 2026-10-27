@@ -51,4 +51,5 @@
                 {{__('Register') }}
             </a>
         </p>
+        @endif
 </x-guest-layout>

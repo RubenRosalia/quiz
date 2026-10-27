@@ -9,28 +9,37 @@
 <body>
     <h1>Create a quiz</h1>
 
-    <form method="POST" action="{{ route('quizzes.store')}}">
-        @csrf
+<form method="POST" action="{{ route('quizzes.store') }}">
+    @csrf
 
-        <input type="hidden" id="creator_id" value="{{Auth::user()->id}}">
-        <label for="title">title</label>
-        <input type="text" id="title" name="title">
-        <label for="difficulty">difficulty</label>
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ old('title') }}">
+    @error('title')
+        <p>{{ $message }}</p>
+    @enderror
 
-        <select id="difficulty" name="difficulty">
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-        </select>
+    <label for="difficulty">Difficulty</label>
+    <select id="difficulty" name="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+    @error('difficulty')
+        <p>{{ $message }}</p>
+    @enderror
 
-        <label for="category_id">Category</label>
-        <select id="category_id" name="category_id">
-            @foreach ($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->title }}</option>
-            @endforeach
-        </select>
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id">
+        @foreach ($categories as $category)
+            <option value="{{ $category->id }}">{{ $category->title }}</option>
+        @endforeach
+    </select>
+    @error('category_id')
+        <p>{{ $message }}</p>
+    @enderror
 
-        <button type="submit">Create Quiz</button>
-    </form>
+    <button type="submit">Create Quiz</button>
+</form>
+
 </body>
 </html>

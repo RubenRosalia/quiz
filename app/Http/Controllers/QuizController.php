@@ -22,14 +22,19 @@ class QuizController extends Controller
     public function store(Request $request)
     {
 
-        // Validate before submitting.
+        // Validate before submitting (only what the user fills in).
         $validated = $request->validate([
-            // $creator_id = Auth::user()->id,
             'title' => 'required|max:255',
-            'difficulity' => 'required',
+            'difficulty' => 'required|in:Easy,Medium,Hard',
+            'category_id' => 'required|exists:categories,id',
         ]);
   
+        // Data the server knows and not from the form.
+        $validated['creator_id'] = Auth::id();
+
         Quiz::create($validated);
+
+        return redirect()->route('dashboard');
     }
 
 

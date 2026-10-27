@@ -8,9 +8,9 @@ use App\Models\Category;
 class Quiz extends Model
 {
         // protected fields.
-        protected $fillable = ['title', 'difficulty'];
+        protected $fillable = ['title', 'difficulty','category_id', 'creator_id'];
 
         public function category() {
-            return $this->hasMany(category::class);
+            return $this->belongsTo(Category::class);
         }
 }
