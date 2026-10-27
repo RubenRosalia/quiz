@@ -44,4 +44,11 @@
             </x-primary-button>
         </div>
     </form>
+    @if(Route::has('register'))
+        <p>
+            {{__("Sign Up")}}
+            <a href="{{route('register')}}">
+                {{__('Register') }}
+            </a>
+        </p>
 </x-guest-layout>

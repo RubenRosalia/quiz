@@ -12,6 +12,7 @@
     <form method="POST" action="{{ route('quizzes.store')}}">
         @csrf
 
+        <input type="hidden" id="creator_id" value="{{Auth::user()->id}}">
         <label for="title">title</label>
         <input type="text" id="title" name="title">
         <label for="difficulty">difficulty</label>
