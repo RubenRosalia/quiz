@@ -10,7 +10,12 @@ use Illuminate\Support\Facades\Auth;
 class QuizController extends Controller
 {
 
-
+        public function index()
+    {
+        $quiz = Quiz::with('category_id')->get();
+         return view('quizzes.index', ['quiz' => $quiz]);
+    }
+       
     // Create quiz + load categories model for select options.
     public function create()
     {
