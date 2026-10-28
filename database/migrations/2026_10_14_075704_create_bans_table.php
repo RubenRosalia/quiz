@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Models\User;
 
 return new class extends Migration
 {
@@ -13,7 +14,9 @@ return new class extends Migration
     {
         Schema::create('bans', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+
+            // Its the new way of adding foreignkeys.
+            $table->foreignIdFor(User::class);
             $table->integer('banned_by');
             $table->text('reason');
             $table->timestamps();
