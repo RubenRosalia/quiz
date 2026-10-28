@@ -29,7 +29,7 @@
                     @if (Route::has('quizzes.index'))
                         <p>
                             <a href="{{ route('quizzes.index') }}">
-                                {{ __('View quizzes') }}
+                                {{ __('View all quizzes') }}
                             </a>
                         </p>
                     @endif
@@ -39,6 +39,14 @@
                         <p>
                             <a href="{{ route('categories.create') }}">
                                 {{ __('Create category') }}
+                            </a>
+                        </p>
+                    @endif
+
+                      @if (Route::has('categories.index'))
+                        <p>
+                            <a href="{{ route('categories.index') }}">
+                                {{ __('View all category') }}
                             </a>
                         </p>
                     @endif

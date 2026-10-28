@@ -22,6 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::post('/quizzes', [QuizController::class, 'store'])->name('quizzes.store');
     Route::get('/quizzes/index', [QuizController::class, 'index'])->name('quizzes.index');
+    Route::get('/categories/index', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories/show', [CategoryController::class, 'show'])->name('categories.show');
 });
 
 require __DIR__ . '/auth.php';

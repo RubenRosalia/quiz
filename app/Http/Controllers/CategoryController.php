@@ -7,10 +7,25 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+
+
+
+    public function index () {
+        $category = Category::all();
+        return view('categories.index', ['categories' => $category]);
+    }
+
     // Show the create category form.
     public function create()
     {
         return view('categories.create');
+    }
+
+
+    // Show data for requested category + the questions.
+        public function show(Category $category)
+    {
+        return view('categories.show', ['category' => $category]);
     }
 
     public function store(Request $request)

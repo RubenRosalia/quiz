@@ -29,7 +29,7 @@
 
         <label for="difficulty">Difficulty</label>
         <select id="difficulty" name="difficulty">
-            <option value="Select Category" selected disabled></option>
+            <option value="Select Category" disabled selected>Select Category</option>
             <option value="Easy">Easy</option>
             <option value="Medium">Medium</option>
             <option value="Hard">Hard</option>

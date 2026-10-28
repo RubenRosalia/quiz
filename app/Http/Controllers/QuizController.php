@@ -12,8 +12,8 @@ class QuizController extends Controller
 
         public function index()
     {
-        $quiz = Quiz::with('category_id')->get();
-         return view('quizzes.index', ['quiz' => $quiz]);
+        $quiz = Quiz::with('Category')->get();
+         return view('quizzes.index', ['quizzes' => $quiz]);
     }
        
     // Create quiz + load categories model for select options.
