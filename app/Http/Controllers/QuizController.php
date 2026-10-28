@@ -12,7 +12,7 @@ class QuizController extends Controller
 
         public function index()
     {
-        $quiz = Quiz::with('Category')->get();
+        $quiz = Quiz::with('category')->get();
          return view('quizzes.index', ['quizzes' => $quiz]);
     }
        

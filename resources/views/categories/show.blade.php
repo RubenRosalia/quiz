@@ -7,12 +7,16 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>display all quizzes associated with this category</h1>
-      <h1>{{$category_id = ) }}</h1>
+    <h1>Quizzes in {{ $category->title}}</h1>
 
-{{-- 
-        @foreach ($quizzes as $quiz)
-                <option value="{{ $category->id }}">{{ $category->title }}</option>
-            @endforeach --}}
+    @foreach ($category->$quizzes as $quiz)
+        <div>
+            <h2>{{$quiz->title}}</h2>
+        <p>Difficulty: {{$quiz->difficulty}}</p>
+        </div>
+        @empty
+        <p>No quizzes in this category.</p>
+        @endempty
+    @endforeach
 </body>
 </html>
