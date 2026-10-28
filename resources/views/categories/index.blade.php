@@ -23,12 +23,11 @@
 
                 @if (Route::has('categories.show'))
                         <p>
-                            <a href="{{ route('categories.show') }}">
-                                {{ __('Click on category to see quizzes') }}
+                            <a href="{{ route('categories.show', $category->id) }}">
+                                {{ __('Quizzes associated with this category') }}
                             </a>
                         </p>
                     @endif
-
 
 
             {{-- Deleting category. --}}

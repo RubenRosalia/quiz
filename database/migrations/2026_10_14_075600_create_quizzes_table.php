@@ -15,14 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('difficulty');
-            $table->integer('category_id');
-            $table->integer('creator_id');
+            $table->foreignId('category_id');
+            $table->foreignId('creator_id');
             $table->timestamps();
         });
     }
-
-
-    
 
     /**
      * Reverse the migrations.

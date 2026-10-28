@@ -8,6 +8,11 @@
 </head>
 <body>
     <h1>display all quizzes associated with this category</h1>
-      <h1>{{$category->id }}</h1>
+      <h1>{{$category_id = ) }}</h1>
+
+{{-- 
+        @foreach ($quizzes as $quiz)
+                <option value="{{ $category->id }}">{{ $category->title }}</option>
+            @endforeach --}}
 </body>
 </html>
