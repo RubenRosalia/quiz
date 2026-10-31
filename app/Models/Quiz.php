@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
+use App\Models\Question;
 
 class Quiz extends Model
 {
@@ -12,5 +13,9 @@ class Quiz extends Model
 
         public function category() {
             return $this->belongsTo(Category::class);
+        }
+
+        public function questions() {
+            return $this->hasMany(Question::class);
         }
 }
