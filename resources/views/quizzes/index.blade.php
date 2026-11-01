@@ -27,6 +27,9 @@
                 <button type="submit" onclick="return confirm('Delete quiz?')">Delete</button>
             </form>
 
+            <a href="{{ route('questions.create', $quiz) }}">Add questions</a>
+
+
         </div>
     @endforeach
 

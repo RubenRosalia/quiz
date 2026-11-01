@@ -17,6 +17,6 @@ public function quiz() {
 
 // Question has many answers
     public function answers() {
-        $this->hasMany(Answer::class);
+        return $this->hasMany(Answer::class);
     }
 }
