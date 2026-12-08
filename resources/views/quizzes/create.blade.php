@@ -13,6 +13,7 @@
     <p>User: {{ $role = Auth::User()->name }}</p>
     @if ($role == 0)
         <p>role default</p>
+        <p>test</p>
     @endif
 
 
